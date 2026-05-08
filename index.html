@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Pegada de Carbono</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+    <div class="app-header">
+      <h1><i class="ti ti-leaf"></i> Pegada de Carbono</h1>
+      <p>Estime suas emissões semanais de CO₂</p>
+    </div>
+
+    <div class="app-body">
+
+      <p class="section-label">Transporte</p>
+      <div class="input-group">
+        <div>
+          <label class="field-label">KM por semana</label>
+          <input type="number" id="km" placeholder="Ex: 80" min="0">
+        </div>
+        <div>
+          <label class="field-label">Meio de transporte</label>
+          <select id="transporte">
+            <option value="carro">Carro</option>
+            <option value="moto">Moto</option>
+            <option value="publico">Ônibus / Metrô</option>
+            <option value="bike">Bicicleta / A pé</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="section-label">Casa &amp; Alimentação</p>
+      <div class="input-group">
+        <div>
+          <label class="field-label">Consumo de energia</label>
+          <select id="energia">
+            <option value="baixo">Baixo</option>
+            <option value="medio">Médio</option>
+            <option value="alto">Alto</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Alimentação</label>
+          <select id="alimentacao">
+            <option value="carne">Muita carne</option>
+            <option value="moderado">Moderado</option>
+            <option value="vegetariano">Vegetariano</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="section-label">Consumo</p>
+      <div class="input-group">
+        <div>
+          <label class="field-label">Compras / mês</label>
+          <select id="consumo">
+            <option value="alto">Frequente</option>
+            <option value="medio">Moderado</option>
+            <option value="baixo">Raramente</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Resíduos</label>
+          <select id="residuos">
+            <option value="alto">Sem reciclagem</option>
+            <option value="medio">Alguma reciclagem</option>
+            <option value="baixo">Reciclagem ativa</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn" onclick="app.calcular()">Calcular emissão</button>
+
+      <div class="result-panel" id="resultPanel">
+        <div class="result-header">
+          <div>
+            <div class="result-sub">Total estimado</div>
+            <div class="total" id="totalDisplay">—</div>
+          </div>
+          <div class="badge" id="badgeDisplay">—</div>
+        </div>
+        <div class="result-breakdown" id="breakdownDisplay"></div>
+      </div>
+
+      <div class="tip-box" id="tipBox"></div>
+
+      <div class="history-section" id="historySection">
+        <p class="history-title">
+          <i class="ti ti-history"></i> Histórico de cálculos
+        </p>
+        <div id="historyList"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
